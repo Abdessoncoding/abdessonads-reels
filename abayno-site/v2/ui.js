@@ -213,6 +213,15 @@ function openBell(){var ar=L()==='ar';var p=document.createElement('div');p.clas
  sess().then(function(s){var un=NOTI.filter(function(x){return !READ[x.id]});if(s&&un.length)cli().from('notification_reads').upsert(un.map(function(x){return {user_id:s.user.id,notification_id:x.id}}),{onConflict:'user_id,notification_id',ignoreDuplicates:true}).then(function(){un.forEach(function(x){READ[x.id]=1});bell()})})}
 setTimeout(bell,1200);setInterval(bell,120000);
 addEventListener('hashchange',function(){setTimeout(function(){bell();if(SET.maintenance)maint()},400)});
+/* home cards open explore pages */
+var XTICK=['ielts','arabic-for-kids','python-for-teens','quran-and-tajweed','maths-for-exams','piano-for-beginners','french-conversation','business-english','chess-for-kids','sat-preparation','public-speaking','graphic-design'];
+function xslug(s){return String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('.v2home'))return;
+ var a=t.closest('[data-age]');if(a){e.preventDefault();e.stopPropagation();location.hash='#stage-'+a.dataset.age;return}
+ var q=t.closest('.tk-i[data-q]');if(q){e.preventDefault();e.stopPropagation();var i=TKQ.indexOf(q.dataset.q);location.hash=i>=0?'#topic-'+XTICK[i]:'#popular';return}
+ var sj=t.closest('[data-subj]');if(sj){e.preventDefault();e.stopPropagation();location.hash='#learn-'+xslug(sj.dataset.subj);return}
+},true);
+
 headerBtn();bar();swap();
 window.ABUI={I:I,IMG:IMG,SUBJ:SUBJ,cli:cli};
 })();

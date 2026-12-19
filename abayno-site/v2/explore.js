@@ -153,10 +153,6 @@ function fillCourses(){var c=U.cli&&U.cli();document.querySelectorAll('[data-xco
 document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
  var f=t.closest('[data-xfind]');if(f){e.preventDefault();var o={};try{o=JSON.parse(f.dataset.xfind)}catch(_){}if(window.abFind)window.abFind(o);else location.hash='#find';return}
  if(t.closest('[data-xask]')){var hb=document.querySelector('.ab-help');if(hb)hb.click();else location.hash='#safety';return}
- var a=t.closest('[data-age]');if(a&&a.closest('.v2home')){e.preventDefault();location.hash='#stage-'+a.dataset.age;return}
- var q=t.closest('.tk-i[data-q]');if(q){e.preventDefault();var i=TICK[[].indexOf.call(TICKQ,q.dataset.q)];location.hash=i?'#topic-'+i:'#popular';return}
- var sj=t.closest('[data-subj]');if(sj&&sj.closest('.v2home')){e.preventDefault();location.hash='#learn-'+slug(sj.dataset.subj);return}
- if(t.closest('.tick .tk-l')){location.hash='#popular';return}
 });
 var TICKQ=['IELTS','Arabic','Python','Quran recitation','Mathematics','Piano','French','Business English','Chess','SAT','Public speaking','Graphic design'];
 
