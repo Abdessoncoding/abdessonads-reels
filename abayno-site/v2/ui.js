@@ -157,7 +157,7 @@ function swap(){if(busy||!isHome())return;var old=app.querySelector('section.her
  var tc=app.querySelector('.tcards');TCARDS=(tc&&tc.querySelector('.tc'))?'<div class="tcards">'+tc.innerHTML+'</div>':'';
  app.innerHTML=home();busy=false;afterRender()}
 function afterRender(){reveal();tilt();fill();bar()}
-new MutationObserver(function(){swap();headerBtn();acct();bar()}).observe(app,{childList:true});
+new MutationObserver(function(){swap();headerBtn();acct();bar();if(!document.querySelector('.ab-bell'))bell()}).observe(app,{childList:true});
 addEventListener('hashchange',function(){setTimeout(function(){bar();acct()},50)});
 
 /* ---------- reveal on scroll ---------- */
@@ -180,5 +180,33 @@ function bar(){var b=document.querySelector('.bnav'),T=TX[L()],lg=logged();var i
 /* ---------- appearance card on the account page ---------- */
 function acct(){if(location.hash!=='#account'||app.querySelector('.acc-sty')||!app.querySelector('h1'))return;var d=document.createElement('div');d.className='card acc-sty';d.innerHTML='<h3 style="margin:0 0 4px">'+t('sty')+'</h3><p class="mut" style="margin:0 0 12px">'+t('styP')+'</p>'+styGrid();app.querySelector('.wrap')?app.querySelector('.wrap').appendChild(d):app.appendChild(d)}
 
+
+/* ---------- site settings: banner, maintenance, help button, notifications ---------- */
+var SET={};
+function sess(){var c=cli();return c?c.auth.getSession().then(function(r){return r.data.session}):Promise.resolve(null)}
+function loadSettings(){var c=cli();if(!c)return setTimeout(loadSettings,500);c.from('site_settings').select('key,value').then(function(r){(r.data||[]).forEach(function(x){SET[x.key]=x.value});banner();maint();helpBtn()})}
+setTimeout(loadSettings,300);
+function banner(){var b=SET.banner,old=document.querySelector('.ab-banner');if(old)old.remove();if(!b||!b.on)return;var txt=L()==='ar'&&b.text_ar?b.text_ar:b.text;if(!txt)return;var key='abb_'+txt.length+txt.slice(0,20);try{if(sessionStorage.getItem(key))return}catch(e){}
+ var d=document.createElement('div');d.className='ab-banner t-'+(b.tone||'info');d.innerHTML=(b.link?'<a href="'+E(b.link)+'">'+E(txt)+' →</a>':'<span>'+E(txt)+'</span>')+'<button aria-label="Close">✕</button>';d.querySelector('button').onclick=function(){d.remove();try{sessionStorage.setItem(key,'1')}catch(e){}};document.body.insertBefore(d,document.body.firstChild)}
+function maint(){var m=SET.maintenance,o=document.querySelector('.ab-maint');if(!m||!m.on){if(o)o.remove();return}
+ sess().then(function(s){if(!s)return show();cli().from('profiles').select('role').eq('id',s.user.id).maybeSingle().then(function(r){if(!(r.data&&r.data.role==='admin'))show()})});
+ function show(){if(document.querySelector('.ab-maint')||location.hash==='#login')return;var d=document.createElement('div');d.className='ab-maint';d.innerHTML='<div><svg viewBox="0 0 40 40" width="64" height="64"><path d="M7 33C8 19 18 8 35 5c-1 16-11 27-28 28z" fill="currentColor"/><path d="M7 33Q19 21 35 5" stroke="#fff" stroke-width="1.6" fill="none"/></svg><h2>abayno.com</h2><p>'+E(L()==='ar'&&m.message_ar?m.message_ar:(m.message||'We will be back soon.'))+'</p></div>';document.body.appendChild(d)}}
+/* help button */
+var HT={en:{h:'Need help?',p:'Send us a message. We reply by email or right here on Abayno.',n:'Your name',e:'Your email',t:'Topic',tt:['Question','Booking or lesson','Account or sign-in','Teaching on Abayno','Report a problem','Other'],m:'How can we help?',s:'Send message',ok:'Thank you! We received your message and will reply soon.',err:'Please write your email and a message.'},
+ ar:{h:'تحتاج مساعدة؟',p:'أرسل لنا رسالة. نرد عبر البريد أو هنا في أبينو.',n:'اسمك',e:'بريدك الإلكتروني',t:'الموضوع',tt:['سؤال','حجز أو درس','الحساب أو الدخول','التدريس في أبينو','الإبلاغ عن مشكلة','أخرى'],m:'كيف نساعدك؟',s:'إرسال',ok:'شكراً! وصلتنا رسالتك وسنرد قريباً.',err:'اكتب بريدك ورسالتك من فضلك.'}};
+function helpBtn(){if(SET.support&&SET.support.widget===false){var x=document.querySelector('.ab-help');if(x)x.remove();return}if(document.querySelector('.ab-help'))return;var b=document.createElement('button');b.className='ab-help';b.setAttribute('aria-label','Help');b.innerHTML=I('help',24);b.onclick=openHelp;document.body.appendChild(b)}
+function openHelp(){var T=HT[L()];sess().then(function(s){var em=s?s.user.email:'';var p=document.createElement('div');p.className='sty-pop';p.innerHTML='<div class="sty-in ab-hf"><div style="display:flex;justify-content:space-between;gap:10px"><div><h3>'+T.h+'</h3><p>'+T.p+'</p></div><button type="button" class="v2-sty" data-x style="color:#0E1530;background:#fff;border-color:#E8E5DE">✕</button></div><form><input name="n" placeholder="'+T.n+'" maxlength="80"><input name="e" type="email" placeholder="'+T.e+'" value="'+E(em)+'" maxlength="160" required><select name="t">'+T.tt.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select><textarea name="m" placeholder="'+T.m+'" required minlength="5" maxlength="4000"></textarea><div class="hm"></div><button class="btn">'+T.s+'</button></form></div>';document.body.appendChild(p);
+ p.addEventListener('click',function(e){if(e.target===p||e.target.closest('[data-x]'))p.remove()});var f=p.querySelector('form');f.onsubmit=function(ev){ev.preventDefault();if(!f.e.value||f.m.value.trim().length<5){f.querySelector('.hm').textContent=T.err;return}var btn=f.querySelector('.btn');btn.disabled=true;
+  cli().from('support_tickets').insert({user_id:s?s.user.id:null,name:f.n.value||null,email:f.e.value,topic:f.t.value,body:f.m.value.trim(),page:location.hash||'/'}).then(function(r){if(r.error){f.querySelector('.hm').textContent=r.error.message;btn.disabled=false;return}f.innerHTML='<p class="ok">✓ '+T.ok+'</p>';setTimeout(function(){p.remove()},2600)})}})}
+/* notification bell */
+var NOTI=[],READ={};
+function bell(){sess().then(function(s){var hr=document.querySelector('header .hr'),old=document.querySelector('.ab-bell');if(!s){if(old)old.remove();return}if(!hr)return;
+ var c=cli();Promise.all([c.from('notifications').select('id,title,body,link,created_at').order('created_at',{ascending:false}).limit(30),c.from('notification_reads').select('notification_id')]).then(function(r){NOTI=r[0].data||[];READ={};(r[1].data||[]).forEach(function(x){READ[x.notification_id]=1});var n=NOTI.filter(function(x){return !READ[x.id]}).length;
+  var b=document.querySelector('.ab-bell');if(!b){b=document.createElement('button');b.type='button';b.className='v2-sty ab-bell';b.setAttribute('aria-label','Notifications');b.onclick=openBell;var st=hr.querySelector('.v2-sty');hr.insertBefore(b,st||document.getElementById('menu'))}b.innerHTML=I('bell',20)+(n?'<i>'+(n>9?'9+':n)+'</i>':'')})})}
+function openBell(){var ar=L()==='ar';var p=document.createElement('div');p.className='sty-pop';p.innerHTML='<div class="sty-in ab-nl"><div style="display:flex;justify-content:space-between"><h3>'+(ar?'الإشعارات':'Notifications')+'</h3><button type="button" class="v2-sty" data-x style="color:#0E1530;background:#fff;border-color:#E8E5DE">✕</button></div>'+(NOTI.length?NOTI.map(function(x){return '<a class="ni'+(READ[x.id]?'':' un')+'" href="'+E(x.link||'#account')+'"><b>'+E(x.title)+'</b>'+(x.body?'<span>'+E(x.body)+'</span>':'')+'<small>'+new Date(x.created_at).toLocaleString()+'</small></a>'}).join(''):'<p>'+(ar?'لا توجد إشعارات بعد.':'No notifications yet.')+'</p>')+'</div>';document.body.appendChild(p);
+ p.addEventListener('click',function(e){if(e.target===p||e.target.closest('[data-x]')||e.target.closest('.ni'))p.remove()});
+ sess().then(function(s){var un=NOTI.filter(function(x){return !READ[x.id]});if(s&&un.length)cli().from('notification_reads').upsert(un.map(function(x){return {user_id:s.user.id,notification_id:x.id}}),{onConflict:'user_id,notification_id',ignoreDuplicates:true}).then(function(){un.forEach(function(x){READ[x.id]=1});bell()})})}
+setTimeout(bell,1200);setInterval(bell,120000);
+addEventListener('hashchange',function(){setTimeout(function(){bell();if(SET.maintenance)maint()},400)});
 headerBtn();bar();swap();
 })();
