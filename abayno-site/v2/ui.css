@@ -411,3 +411,12 @@ body.hasb .ab-help{bottom:calc(92px + env(safe-area-inset-bottom))}
  .tick{margin-top:12px;width:calc(100% - 32px)}.tk-l{padding:9px 12px;font-size:12px}.tk-i{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.mq-t{animation:none}.mq{overflow-x:auto}.mq-t [data-dup]{display:none}}
+/* phone header: keep every button on screen */
+@media(max-width:520px){
+ header .wrap{gap:6px!important}.hr{gap:5px!important;min-width:0}
+ header .logo{font-size:17px!important;gap:6px!important}header .logo .leaf{width:26px!important;height:26px!important}
+ .hr select{padding-inline:8px 4px!important;min-height:38px!important;font-size:14px}
+ .hr .v2-sty,#menu{width:40px!important;height:40px!important;min-width:40px!important}
+ .hr:has(#cur.on)>.v2-sty[data-open]{display:none}
+}
+@media(max-width:370px){header .logo span{font-size:15px}.hr:has(.ab-bell)>.v2-sty[data-open]{display:none}}

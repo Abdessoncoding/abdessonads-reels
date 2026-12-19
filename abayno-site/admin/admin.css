@@ -100,3 +100,19 @@ html.dark .st{filter:saturate(1.2) brightness(.95)}
 @media(max-width:1100px){.k4,.k5{grid-template-columns:repeat(2,minmax(0,1fr))}.k3{grid-template-columns:1fr}.sp2{grid-column:auto}}
 @media(max-width:900px){.side{transform:translateX(-100%)}.side.on{transform:none;box-shadow:0 0 0 100vmax rgba(10,15,40,.45)}main{margin-left:0;padding:8px 12px 70px}.burger{display:grid}.k2{grid-template-columns:1fr}.live-big{font-size:48px}.kpi .v{font-size:21px}.sbtn{min-width:0;flex:1}.sbtn kbd{display:none}.top h2{order:-1;flex-basis:100%;font-size:19px}.kv{grid-template-columns:110px minmax(0,1fr)}}
 @media(max-width:560px){.k6{grid-template-columns:repeat(2,minmax(0,1fr))}.tools input,.tools select{max-width:none;flex:1 1 140px}}
+/* phone top bar: no overlaps */
+.sbtn{overflow:hidden}.sbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:900px){
+ .top{display:grid;grid-template-columns:40px minmax(0,1fr) 40px 40px;gap:8px;align-items:center}
+ .top h2{order:0;grid-column:2;grid-row:1;flex-basis:auto;font-size:19px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #burger{grid-column:1;grid-row:1}#refresh{grid-column:3;grid-row:1}#dark{grid-column:4;grid-row:1}
+ .sbtn{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+ .top .pill{grid-column:1/-1;grid-row:3;justify-self:start}
+ #range{grid-column:1/-1;grid-row:3;justify-self:end;width:auto;min-width:0;padding:0 8px;font-size:13px}
+}
+.card,.kpi,.td,.lc,.bar span,.who div{min-width:0}.who b,.who small{overflow-wrap:anywhere}
+.kpi .v{overflow-wrap:anywhere}
+.tools input,.tools select{min-width:0}
+.kv dd{min-width:0;overflow-wrap:anywhere}
+.acts .btn{flex:0 1 auto}
+.modal .in .mf{flex-wrap:wrap}
