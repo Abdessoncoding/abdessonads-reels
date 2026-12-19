@@ -1,6 +1,6 @@
 /* Abayno explore pages: #popular, #topic-<slug>, #stages, #stage-<age>, #learn-<subject>. English + Arabic. */
 (function(){
-var U=window.ABUI||{};var IMG=U.IMG||'';
+var U={},IMG='';function sync(){U=window.ABUI||{};IMG=U.IMG||''}
 function I(n,s){return U.I?U.I(n,s):''}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function img(n,alt,cls){return '<img class="'+(cls||'')+'" src="'+IMG+n+'.webp" alt="'+E(alt||'')+'" loading="lazy" decoding="async">'}
@@ -156,5 +156,5 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 });
 var TICKQ=['IELTS','Arabic','Python','Quran recitation','Mathematics','Piano','French','Business English','Chess','SAT','Public speaking','Graphic design'];
 
-window.ABX={page:function(kind,id){var h=kind==='popular'?popular():kind==='stages'?stages():kind==='topic'?topic(id):kind==='stage'?stage(id):learn(id);setTimeout(function(){fillCourses();scrollTo(0,0)},30);return h}};
+window.ABX={page:function(kind,id){sync();var h=kind==='popular'?popular():kind==='stages'?stages():kind==='topic'?topic(id):kind==='stage'?stage(id):learn(id);setTimeout(function(){fillCourses();scrollTo(0,0)},30);return h}};
 })();
