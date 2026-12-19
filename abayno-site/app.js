@@ -35,7 +35,7 @@ const PATHS={'popular':'popular-subjects','stages':'learning-for-every-age','sta
 'subjects':'subjects','find':'find-a-tutor','courses':'online-courses','become':'become-a-teacher','pricing':'teacher-plans','safety':'safety','how':'how-it-works','terms':'terms','privacy':'privacy','children':'children-and-parents','refunds':'refunds','cookies':'cookies'};
 const PATHR={};Object.keys(PATHS).forEach(k=>PATHR[PATHS[k]]=k);
 window.ABLANG=()=>S.lang;window.ABPATH=(r,lg)=>{let p=PATHS[r];if(!p&&/^learn-/.test(r))p=r.slice(6)+'-tutors-uae';if(!p)return '#'+r;return (lg==='ar'?'/ar/':'/')+p};
-(function(){let p=location.pathname.replace(/^\/+|\/+$/g,'');if(p==='ar'||p.startsWith('ar/')){S.lang='ar';p=p.slice(3)}
+(function(){let p=location.pathname.replace(/^\/+|\/+$/g,'');if(p==='ar'||p.startsWith('ar/')){S.lang='ar';p=p.slice(3)}else if(p&&PATHR[p.replace(/\.html$/,'')]||/-tutors-uae$/.test(p))S.lang='en';
  if(p&&!location.hash){let r=PATHR[p];if(!r&&/-tutors-uae$/.test(p))r='learn-'+p.replace(/-tutors-uae$/,'');if(r)history.replaceState(null,'',location.pathname+'#'+r)}})();
 const save=()=>{try{localStorage.setItem('abayno2',JSON.stringify({lang:S.lang,cur:S.cur,f:S.f,tab:S.tab}))}catch(e){}};
 const money=a=>new Intl.NumberFormat(S.lang==='ar'?'ar-AE':'en-AE',{style:'currency',currency:S.cur,maximumFractionDigits:0}).format((+a||0)*RATES[S.cur]);
@@ -387,7 +387,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
  if(f.id==='newlesson'){const url=v('nlv').trim();const{error}=await sb.from('course_lessons').insert({course_id:f.dataset.c,position:+f.dataset.n,title:v('nlt').trim(),content:v('nlc'),video_url:url||null});if(error)return err('nlerr',/video_url/.test(error.message)?'Use a YouTube or Vimeo link.':safeErr(error));toast('Lesson added');return render()}
  }finally{busy(btn,false)}});
 document.addEventListener('change',async e=>{const el=e.target,id=el.id;
- if(id==='lang'){S.lang=el.value;return render()}if(id==='cur'){S.cur=el.value;return render()}
+ if(id==='lang'){S.lang=el.value;try{let p=location.pathname.replace(/^\/+|\/+$/g,'').replace(/^ar(\/|$)/,'');if(p||location.pathname.replace(/\/+$/,'')==='/ar')history.replaceState(null,'',(S.lang==='ar'?'/ar/':'/')+p+location.hash)}catch(e){}return render()}if(id==='cur'){S.cur=el.value;return render()}
  const fm={fsub:'subj',fage:'age',fmode:'mode',flang:'lang',fsort:'sort',fmax:'max'};if(fm[id]){S.f[fm[id]]=id==='fmax'?+el.value:el.value;if(id==='fsub')S.f.q='';return render()}
  if(id==='bdur'){pick.dur=+el.value;$('#bookbox').innerHTML=bookUI();return icons()}
  if(id==='bwho'){pick.who=el.value;$('#bookbox').innerHTML=bookUI();return icons()}
