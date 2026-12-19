@@ -568,3 +568,4 @@ a.xp-hl{color:inherit;text-decoration:none}
 @media(max-width:620px){.xp-teach{grid-template-columns:1fr}.xp-teach img{max-height:240px}.xp-hero{min-height:520px}.xp-hc{padding:20px}}
 [dir=rtl] .xp-steps,[dir=rtl] .xp-list{direction:rtl}
 @media(max-width:620px){.xp-tgrid,.xp-tgrid.sm,.xp-sgrid{grid-template-columns:1fr 1fr;gap:10px}.xp-tc{aspect-ratio:3/4;border-radius:18px}.xp-tcb{padding:12px}.xp-tcb b{font-size:16px}.xp-tcb small{font-size:12px}.xp-sgrid.big{grid-template-columns:1fr 1fr}.xp-sc{border-radius:18px}.xp-scb b{font-size:18px}.xp-scb{padding:12px}}
+.soon.live{background:#1FA971!important;color:#fff!important}

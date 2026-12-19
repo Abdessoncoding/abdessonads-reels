@@ -317,9 +317,9 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button,a'
  if(el.id==='menu')return setMenu(!$('#nav').classList.contains('on'));
  if('close' in D)close();
  if(el.id==='logout'){e.preventDefault();await sb.auth.signOut();S.user=null;S.me=null;toast('Logged out');return go('home')}
- if(D.q){S.f=Object.assign({},S.f,{q:D.q,subj:'',age:'',mode:''},parse(D.q));return go('find')}
- if(D.subj){S.f=Object.assign({},S.f,{q:'',subj:D.subj,age:'',mode:''});return go('find')}
- if(D.age){S.f=Object.assign({},S.f,{q:'',subj:'',age:D.age,mode:''});return go('find')}
+ if(D.q&&!el.closest('.v2home')){S.f=Object.assign({},S.f,{q:D.q,subj:'',age:'',mode:''},parse(D.q));return go('find')}
+ if(D.subj&&!el.closest('.v2home')){S.f=Object.assign({},S.f,{q:'',subj:D.subj,age:'',mode:''});return go('find')}
+ if(D.age&&!el.closest('.v2home')){S.f=Object.assign({},S.f,{q:'',subj:'',age:D.age,mode:''});return go('find')}
  if(el.id==='fclear'){S.f={q:'',subj:'',age:'',mode:'',lang:'',max:1000,sort:'rel'};return render()}
  if(D.tab){const[r,k]=D.tab.split(':');S.tab[r]=k;return render()}
  if(D.tabgo&&S.me){S.tab[S.me.role]=D.tabgo}
