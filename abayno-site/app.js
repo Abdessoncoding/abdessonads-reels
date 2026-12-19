@@ -27,6 +27,16 @@ const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
 const RATES={AED:1,USD:.2723,SAR:1.021,EUR:.26};
 let sb,S={lang:'en',cur:'AED',user:null,me:null,f:{q:'',subj:'',age:'',mode:'',lang:'',max:1000,sort:'rel'},tab:{}},T_CACHE=null,R_CACHE={},chatSub=null;
 try{Object.assign(S,JSON.parse(localStorage.getItem('abayno2')||'{}'),{user:null,me:null})}catch(e){}
+
+/* real page addresses (SEO) <-> app routes */
+const PATHS={'popular':'popular-subjects','stages':'learning-for-every-age','stage-kids':'tutors-for-kids-uae','stage-teens':'tutors-for-teens-uae','stage-university':'university-tutors-uae','stage-adults':'adult-classes-uae','stage-pro':'career-coaching-uae',
+'topic-ielts':'ielts-tutor-dubai','topic-arabic-for-kids':'arabic-for-kids-uae','topic-python-for-teens':'python-for-teens-uae','topic-quran-and-tajweed':'quran-tajweed-teacher-uae','topic-maths-for-exams':'maths-tutor-dubai','topic-piano-for-beginners':'piano-lessons-dubai','topic-french-conversation':'french-tutor-dubai','topic-business-english':'business-english-dubai','topic-chess-for-kids':'chess-for-kids-dubai','topic-sat-preparation':'sat-tutor-dubai','topic-public-speaking':'public-speaking-coach-dubai','topic-graphic-design':'graphic-design-course-dubai',
+'city-dubai':'tutors-dubai','city-abu-dhabi':'tutors-abu-dhabi','city-sharjah':'tutors-sharjah','city-uae':'online-tutors-uae','city-gcc':'online-tutors-gcc',
+'subjects':'subjects','find':'find-a-tutor','courses':'online-courses','become':'become-a-teacher','pricing':'teacher-plans','safety':'safety','how':'how-it-works','terms':'terms','privacy':'privacy','children':'children-and-parents','refunds':'refunds','cookies':'cookies'};
+const PATHR={};Object.keys(PATHS).forEach(k=>PATHR[PATHS[k]]=k);
+window.ABLANG=()=>S.lang;window.ABPATH=(r,lg)=>{let p=PATHS[r];if(!p&&/^learn-/.test(r))p=r.slice(6)+'-tutors-uae';if(!p)return '#'+r;return (lg==='ar'?'/ar/':'/')+p};
+(function(){let p=location.pathname.replace(/^\/+|\/+$/g,'');if(p==='ar'||p.startsWith('ar/')){S.lang='ar';p=p.slice(3)}
+ if(p&&!location.hash){let r=PATHR[p];if(!r&&/-tutors-uae$/.test(p))r='learn-'+p.replace(/-tutors-uae$/,'');if(r)history.replaceState(null,'',location.pathname+'#'+r)}})();
 const save=()=>{try{localStorage.setItem('abayno2',JSON.stringify({lang:S.lang,cur:S.cur,f:S.f,tab:S.tab}))}catch(e){}};
 const money=a=>new Intl.NumberFormat(S.lang==='ar'?'ar-AE':'en-AE',{style:'currency',currency:S.cur,maximumFractionDigits:0}).format((+a||0)*RATES[S.cur]);
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -296,8 +306,8 @@ function navCur(h){document.querySelectorAll('#nav>a').forEach(a=>{if(a.getAttri
 document.addEventListener('click',e=>{if(document.body.classList.contains('mopen')&&(e.target.closest('#nav a')||!e.target.closest('#nav')&&!e.target.closest('#menu')))setMenu(false)},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 async function render(){const raw=location.hash.slice(1);if(raw.includes('access_token')||raw.includes('error_description'))return;const h=raw||'home';const my=++rendering;
- let v;const m=h.match(/^(t|chat|course|class|topic|stage|learn)-(.+)$/);
- try{v=m?await (['topic','stage','learn'].includes(m[1])?V.xp(m[1],m[2]):V[{t:'teacher',chat:'chat',course:'course',class:'klass'}[m[1]]](m[2])):await (V[h]||V.home)()}catch(e){console.error(e);v=`<div class="wrap" style="padding:40px 20px"><h1>Something went wrong</h1><p class="mut">${esc(safeErr(e))}</p><a class="btn" href="#home">Home</a></div>`}
+ let v;const m=h.match(/^(t|chat|course|class|topic|stage|learn|city)-(.+)$/);
+ try{v=m?await (['topic','stage','learn','city'].includes(m[1])?V.xp(m[1],m[2]):V[{t:'teacher',chat:'chat',course:'course',class:'klass'}[m[1]]](m[2])):await (V[h]||V.home)()}catch(e){console.error(e);v=`<div class="wrap" style="padding:40px 20px"><h1>Something went wrong</h1><p class="mut">${esc(safeErr(e))}</p><a class="btn" href="#home">Home</a></div>`}
  if(my!==rendering||v==='')return;app.innerHTML=v;regSync();
  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
  document.querySelectorAll('[data-t]').forEach(e=>{if(T.en[e.dataset.t])e.textContent=t(e.dataset.t)});$('#lang').value=S.lang;$('#cur').value=S.cur;setMenu(false);navCur(h);

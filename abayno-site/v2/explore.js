@@ -4,6 +4,7 @@ var U={},IMG='';function sync(){U=window.ABUI||{};IMG=U.IMG||''}
 function I(n,s){return U.I?U.I(n,s):''}
 function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function img(n,alt,cls){return '<img class="'+(cls||'')+'" src="'+IMG+n+'.webp" alt="'+E(alt||'')+'" loading="lazy" decoding="async">'}
+function P(r){return window.ABPATH?window.ABPATH(r,lang()):'#'+r}
 function slug(s){return String(s).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
 
 /* ---------- life stages ---------- */
@@ -88,7 +89,7 @@ var SIMG={'Mathematics':'teacher-whiteboard','Science':'uni-man-hoodie','Languag
 
 var TXT={en:{home:'Home',pop:'Popular now',popH:'What learners are booking now',popP:'The most requested subjects on Abayno this month. Tap any topic to see what you will learn and find a teacher.',stages:'Learning for every stage of life',stagesP:'From first letters to career skills, Abayno has teachers for every age.',find:'Find teachers',ask:'Ask us a question',learn:'What you will learn',who:'Who it is for',subj:'Popular subjects',how:'How it works',faq:'Questions parents and learners ask',why:'Why learn on Abayno',more:'Explore more',courses:'Courses on Abayno',noC:'Courses for this topic are coming soon. In the meantime, book a live lesson with a teacher.',open:'Explore',safe:'Safe for every age',safeP:'Contact details are blocked in chat, teachers are reviewed, and lessons are not recorded.',f1:'Verified teachers',f2:'Safe chat',f3:'Online or in person',levels:'All levels, from beginner to advanced',other:'Other popular topics',otherS:'Other stages',view:'View',free:'Free',allSubj:'All subjects in this area',teach:'Teach this subject',teachP:'Are you a teacher? Join Abayno and reach learners across the UAE and beyond.',apply:'Become a teacher'},
  ar:{home:'الرئيسية',pop:'الأكثر طلباً',popH:'ما يحجزه المتعلّمون الآن',popP:'أكثر المواد طلباً على أباينو هذا الشهر. اضغط على أي موضوع لترى ما ستتعلّمه وتجد معلّماً.',stages:'تعلّم لكل مراحل الحياة',stagesP:'من الحروف الأولى إلى المهارات المهنية، في أباينو معلّمون لكل عمر.',find:'ابحث عن معلّمين',ask:'اسألنا',learn:'ماذا ستتعلّم',who:'لمن هذا',subj:'مواد شائعة',how:'كيف يعمل',faq:'أسئلة شائعة',why:'لماذا التعلّم في أباينو',more:'استكشف المزيد',courses:'دورات على أباينو',noC:'دورات هذا الموضوع قادمة قريباً. وحتى ذلك الحين احجز درساً مباشراً مع معلّم.',open:'استكشف',safe:'آمن لكل الأعمار',safeP:'بيانات التواصل محجوبة في المحادثة، والمعلّمون تتم مراجعتهم، والدروس لا تُسجَّل.',f1:'معلّمون موثّقون',f2:'محادثة آمنة',f3:'عن بُعد أو حضورياً',levels:'كل المستويات من المبتدئ إلى المتقدّم',other:'مواضيع شائعة أخرى',otherS:'مراحل أخرى',view:'عرض',free:'مجاناً',allSubj:'كل المواد في هذا المجال',teach:'درّس هذه المادة',teachP:'هل أنت معلّم؟ انضم إلى أباينو وصل إلى متعلّمين في الإمارات وخارجها.',apply:'انضم كمعلّم'}};
-function lang(){return (document.documentElement.lang==='ar'||document.documentElement.dir==='rtl')?'ar':'en'}
+function lang(){if(window.ABLANG)return window.ABLANG()==='ar'?'ar':'en';return document.documentElement.lang==='ar'?'ar':'en'}
 
 /* ---------- shared blocks ---------- */
 function hero(o){return '<section class="xp-hero" style="--c:'+o.c+'">'+img(o.img,o.t,'xp-hi')+'<div class="xp-hov"></div><div class="xp-hc"><nav class="xp-bc"><a href="#home">'+o.T.home+'</a> › '+(o.parent?'<a href="'+o.parent[0]+'">'+E(o.parent[1])+'</a> › ':'')+'<span>'+E(o.t)+'</span></nav><span class="xp-eb">'+E(o.eb)+'</span><h1>'+E(o.h)+'</h1><p>'+E(o.p)+'</p><div class="xp-cta"><button class="btn" data-xfind=\''+E(JSON.stringify(o.f))+'\'>'+I('search',18)+' '+E(o.cta||o.T.find)+'</button><button class="btn o w" data-xask>'+o.T.ask+'</button></div></div></section>'+
@@ -101,28 +102,29 @@ function faq(q,T){return '<section class="xp-sec"><h2>'+T.faq+'</h2><div class="
 function safe(T){return '<section class="xp-safe">'+I('shield',28)+'<div><h3>'+T.safe+'</h3><p>'+T.safeP+'</p></div><a class="btn o s" href="#children">'+(lang()==='ar'?'اعرف المزيد':'Learn more')+'</a></section>'}
 function band(f,T,label){return '<section class="xp-band"><h2>'+E(label)+'</h2><button class="btn w" data-xfind=\''+E(JSON.stringify(f))+'\'>'+T.find+' '+I('arrow',16)+'</button></section>'}
 function courses(q,T){return '<section class="xp-sec"><h2>'+T.courses+'</h2><div class="xp-courses" data-xcourses="'+E(q)+'"><div class="xp-skel"></div><div class="xp-skel"></div><div class="xp-skel"></div></div></section>'}
-function tcard(t,l){return '<a class="xp-tc" href="#topic-'+t[0]+'" style="--c:'+t[3]+'">'+img(t[2],l==='ar'?t[5]:t[4])+'<span class="xp-tcb"><b>'+E(l==='ar'?t[5]:t[4])+'</b><small>'+E(l==='ar'?t[7]:t[6])+'</small><em>'+TXT[l].open+' '+I('arrow',14)+'</em></span></a>'}
-function scard(k,l){var s=ST[k],x=s[l];return '<a class="xp-sc" href="#stage-'+k+'" style="--c:'+s.c+'">'+img(s.img,x.t)+'<span class="xp-scb"><b>'+E(x.t)+'</b><small>'+E(x.a)+'</small><em>'+TXT[l].open+' '+I('arrow',14)+'</em></span></a>'}
+function tcard(t,l){return '<a class="xp-tc" href="'+P('topic-'+t[0])+'" style="--c:'+t[3]+'">'+img(t[2],l==='ar'?t[5]:t[4])+'<span class="xp-tcb"><b>'+E(l==='ar'?t[5]:t[4])+'</b><small>'+E(l==='ar'?t[7]:t[6])+'</small><em>'+TXT[l].open+' '+I('arrow',14)+'</em></span></a>'}
+function scard(k,l){var s=ST[k],x=s[l];return '<a class="xp-sc" href="'+P('stage-'+k)+'" style="--c:'+s.c+'">'+img(s.img,x.t)+'<span class="xp-scb"><b>'+E(x.t)+'</b><small>'+E(x.a)+'</small><em>'+TXT[l].open+' '+I('arrow',14)+'</em></span></a>'}
 
 /* ---------- pages ---------- */
 function popular(){var l=lang(),T=TXT[l];
  return '<div class="xp">'+'<section class="xp-top"><nav class="xp-bc"><a href="#home">'+T.home+'</a> › <span>'+T.pop+'</span></nav><span class="xp-eb">'+I('flame',16)+' '+T.pop+'</span><h1>'+T.popH+'</h1><p>'+T.popP+'</p></section>'+
  '<div class="xp-tgrid">'+TP.map(function(t){return tcard(t,l)}).join('')+'</div>'+courses('',T)+
- '<section class="xp-sec"><h2>'+T.stages+'</h2><div class="xp-sgrid">'+STO.map(function(k){return scard(k,l)}).join('')+'</div></section></div>'}
+ '<section class="xp-sec"><h2>'+T.stages+'</h2><div class="xp-sgrid">'+STO.map(function(k){return scard(k,l)}).join('')+'</div></section>'+cities(l)+'</div>'}
+function cities(l){return '<section class="xp-sec"><h2>'+(l==='ar'?'مدرّسون في مدينتك':'Tutors near you')+'</h2><div class="xp-sgrid">'+CTO.map(function(o){return ccard(o,l)}).join('')+'</div></section>'}
 function topic(id){var l=lang(),T=TXT[l],t=TPI[id];if(!t)return popular();
  var name=l==='ar'?t[5]:t[4];
  var who=l==='ar'?['الأطفال والمراهقون والكبار حسب المعلّم','من المبتدئ إلى المتقدّم','دروس فردية عن بُعد أو حضورياً']:['Kids, teens and adults, depending on the teacher','Beginner to advanced levels','One-to-one, online or in person'];
  var others=TP.filter(function(x){return x[0]!==id}).slice(0,6);
- return '<div class="xp">'+hero({c:t[3],img:t[2],t:name,eb:T.pop,h:name,p:l==='ar'?t[7]:t[6],f:{q:t[1]},T:T,parent:['#popular',T.pop]})+
+ return '<div class="xp">'+hero({c:t[3],img:t[2],t:name,eb:T.pop,h:name,p:l==='ar'?t[7]:t[6],f:{q:t[1]},T:T,parent:[P('popular'),T.pop]})+
  '<section class="xp-sec xp-two"><div><h2>'+T.learn+'</h2><ul class="xp-list">'+(l==='ar'?t[9]:t[8]).map(function(x){return '<li>'+I('check',18)+E(x)+'</li>'}).join('')+'</ul></div><div><h2>'+T.who+'</h2><ul class="xp-list">'+who.map(function(x){return '<li>'+I('users',18)+E(x)+'</li>'}).join('')+'</ul></div></section>'+
  '<section class="xp-sec"><h2>'+T.how+'</h2>'+steps(ST.adults[l].s)+'</section>'+
  courses(t[1],T)+safe(T)+
  '<section class="xp-sec"><h2>'+T.other+'</h2><div class="xp-tgrid sm">'+others.map(function(x){return tcard(x,l)}).join('')+'</div></section>'+
- band({q:t[1]},T,name)+'</div>'}
+ cities(l)+band({q:t[1]},T,name)+'</div>'}
 function stages(){var l=lang(),T=TXT[l];
- return '<div class="xp"><section class="xp-top"><nav class="xp-bc"><a href="#home">'+T.home+'</a> › <span>'+T.stages+'</span></nav><h1>'+T.stages+'</h1><p>'+T.stagesP+'</p></section><div class="xp-sgrid big">'+STO.map(function(k){return scard(k,l)}).join('')+'</div>'+safe(T)+'</div>'}
+ return '<div class="xp"><section class="xp-top"><nav class="xp-bc"><a href="#home">'+T.home+'</a> › <span>'+T.stages+'</span></nav><h1>'+T.stages+'</h1><p>'+T.stagesP+'</p></section><div class="xp-sgrid big">'+STO.map(function(k){return scard(k,l)}).join('')+'</div>'+safe(T)+cities(l)+'</div>'}
 function stage(k){var l=lang(),T=TXT[l],s=ST[k];if(!s)return stages();var x=s[l];
- return '<div class="xp">'+hero({c:s.c,img:s.img,t:x.t,eb:x.a,h:x.h,p:x.p,f:{age:k},T:T,cta:x.cta,parent:['#stages',T.stages]})+
+ return '<div class="xp">'+hero({c:s.c,img:s.img,t:x.t,eb:x.a,h:x.h,p:x.p,f:{age:k},T:T,cta:x.cta,parent:[P('stages'),T.stages]})+
  '<section class="xp-sec"><h2>'+T.why+'</h2>'+cards3(x.b)+'</section>'+
  gallery(s.gal,x.t)+
  '<section class="xp-sec"><h2>'+T.subj+'</h2>'+chips(s.sub,T)+'</section>'+
@@ -142,6 +144,56 @@ function learn(id){var l=lang(),T=TXT[l],S=(U.SUBJ||[]);var s=null;S.forEach(fun
  '<section class="xp-teach">'+img('teacher-woman-headset',T.teach)+'<div><h2>'+T.teach+'</h2><p>'+T.teachP+'</p><a class="btn" href="#signup-teacher">'+T.apply+'</a></div></section>'+
  band({q:s[0]},T,name)+'</div>'}
 
+
+/* ---------- city / region pages ---------- */
+var CT={
+dubai:{img:'adult-woman-blazer',gal:['teacher-whiteboard','kid-girl-tablet','uni-man-glasses'],c:'#6A4CF0',
+ en:{t:'Tutors in Dubai',h:'Find the best tutors in Dubai',p:'Private tutors and teachers across Dubai, from Dubai Marina, JLT and Downtown to Al Barsha, Mirdif and Dubai Silicon Oasis. Book online lessons or meet in person, for kids, teens, university students and adults.',
+  b:[['shield','Verified Dubai teachers','Every teacher is reviewed by our team before they appear on Abayno.'],['globe','Online or at home','Learn online in the Abayno classroom or choose in-person lessons near you.'],['book','Every curriculum','British, American, IB, Indian (CBSE) and UAE Ministry curricula, plus IELTS, SAT and EmSAT.']],
+  w:'Popular in Dubai',q:[['How much does a private tutor cost in Dubai?','Each teacher sets their own price, shown in AED on their profile, so you can compare before you book.'],['Can my child have lessons at home in Dubai?','Yes. Filter by "In person" to see teachers who offer home or in-person lessons.'],['Do you have Arabic and Quran teachers in Dubai?','Yes, for children and adults, online or in person.']]},
+ ar:{t:'مدرّسون في دبي',h:'أفضل المدرّسين الخصوصيين في دبي',p:'مدرّسون ومعلّمون خصوصيون في كل أنحاء دبي، من دبي مارينا وأبراج بحيرات جميرا ووسط المدينة إلى البرشاء ومردف وواحة دبي للسيليكون. احجز دروساً عن بُعد أو حضورياً للأطفال والمراهقين وطلاب الجامعات والكبار.',
+  b:[['shield','معلّمون موثّقون في دبي','يراجع فريقنا كل معلّم قبل ظهوره على أباينو.'],['globe','عن بُعد أو في المنزل','تعلّم في فصل أباينو المباشر أو اختر دروساً حضورية قريبة منك.'],['book','كل المناهج','البريطاني والأمريكي وIB والهندي ومنهج وزارة التربية الإماراتية، إضافة إلى الآيلتس وSAT وإمسات.']],
+  w:'الأكثر طلباً في دبي',q:[['كم تكلفة المدرّس الخصوصي في دبي؟','يحدّد كل معلّم سعره بالدرهم ويظهر في ملفه لتقارن قبل الحجز.'],['هل يمكن أن يأخذ طفلي دروساً في المنزل في دبي؟','نعم. اختر «حضوري» لرؤية المعلّمين الذين يقدّمون دروساً منزلية أو حضورية.'],['هل لديكم معلّمو عربية وقرآن في دبي؟','نعم، للأطفال والكبار، عن بُعد أو حضورياً.']]}},
+'abu-dhabi':{img:'teacher-woman-headset',gal:['kid-boy-writing','teen-girl-pink','adult-man-writing'],c:'#0F8F6E',
+ en:{t:'Tutors in Abu Dhabi',h:'Private tutors in Abu Dhabi',p:'Find trusted tutors in Abu Dhabi, Khalifa City, Al Reem Island, Yas, Mohammed Bin Zayed City and Al Ain. Online lessons and in-person teaching for every age and subject.',
+  b:[['shield','Reviewed teachers','Safe, verified profiles with clear prices in AED.'],['target','Exam success','IGCSE, A-Level, IB, EmSAT, IELTS and university entrance preparation.'],['users','Family friendly','Parent accounts, spending limits and safe in-app chat.']],
+  w:'Popular in Abu Dhabi',q:[['Do you have tutors in Al Ain?','Yes. Many teachers teach online across the UAE, and some offer in-person lessons in Al Ain.'],['Can I find EmSAT preparation?','Yes. Search for EmSAT and filter by your level.'],['Are lessons in Arabic available?','Yes. Filter by "Teacher speaks" to find Arabic-speaking teachers.']]},
+ ar:{t:'مدرّسون في أبوظبي',h:'مدرّسون خصوصيون في أبوظبي',p:'اعثر على مدرّسين موثوقين في أبوظبي ومدينة خليفة وجزيرة الريم وياس ومدينة محمد بن زايد والعين. دروس عن بُعد وحضورية لكل الأعمار والمواد.',
+  b:[['shield','معلّمون تمت مراجعتهم','ملفات آمنة وموثّقة بأسعار واضحة بالدرهم.'],['target','نجاح في الامتحانات','التحضير لـ IGCSE وA-Level وIB وإمسات والآيلتس والقبول الجامعي.'],['users','مناسب للعائلات','حسابات أولياء الأمور وحدود الإنفاق ومحادثة آمنة داخل التطبيق.']],
+  w:'الأكثر طلباً في أبوظبي',q:[['هل لديكم مدرّسون في العين؟','نعم. كثير من المعلّمين يدرّسون عن بُعد في كل الإمارات، وبعضهم يقدّم دروساً حضورية في العين.'],['هل يوجد تحضير لإمسات؟','نعم. ابحث عن إمسات واختر مستواك.'],['هل تتوفر دروس باللغة العربية؟','نعم. استخدم فلتر «لغة المعلّم» لإيجاد معلّمين يتحدثون العربية.']]}},
+sharjah:{img:'teacher-man-glasses',gal:['kid-boy-curly','uni-graduate','adult-woman-hijab'],c:'#D97706',
+ en:{t:'Tutors in Sharjah',h:'Private tutors in Sharjah and the Northern Emirates',p:'Qualified tutors in Sharjah, Ajman, Ras Al Khaimah, Umm Al Quwain and Fujairah. Learn online from anywhere in the UAE, or find in-person teachers near you.',
+  b:[['shield','Trusted teachers','Profiles reviewed before going live.'],['globe','Learn from anywhere','Live online lessons with video, whiteboard and chat.'],['heart','Fair prices','Compare prices in AED and book what fits your budget.']],
+  w:'Popular in Sharjah',q:[['Do you cover Ajman and Ras Al Khaimah?','Yes. Online lessons work everywhere in the UAE, and some teachers offer in-person lessons in the Northern Emirates.'],['Can university students in Sharjah get help?','Yes, for maths, engineering, business modules and academic writing.'],['Is Abayno free to join?','Yes. Student and parent accounts are free.']]},
+ ar:{t:'مدرّسون في الشارقة',h:'مدرّسون خصوصيون في الشارقة والإمارات الشمالية',p:'مدرّسون مؤهلون في الشارقة وعجمان ورأس الخيمة وأم القيوين والفجيرة. تعلّم عن بُعد من أي مكان في الإمارات أو اعثر على معلّمين حضوريين بالقرب منك.',
+  b:[['shield','معلّمون موثوقون','تتم مراجعة الملفات قبل نشرها.'],['globe','تعلّم من أي مكان','دروس مباشرة بالفيديو والسبّورة والمحادثة.'],['heart','أسعار عادلة','قارن الأسعار بالدرهم واحجز ما يناسب ميزانيتك.']],
+  w:'الأكثر طلباً في الشارقة',q:[['هل تغطّون عجمان ورأس الخيمة؟','نعم. الدروس عن بُعد متاحة في كل الإمارات، وبعض المعلّمين يقدّمون دروساً حضورية في الإمارات الشمالية.'],['هل يمكن لطلاب الجامعات في الشارقة الحصول على مساعدة؟','نعم، في الرياضيات والهندسة ومواد الأعمال والكتابة الأكاديمية.'],['هل التسجيل في أباينو مجاني؟','نعم. حسابات الطلاب وأولياء الأمور مجانية.']]}},
+uae:{img:'hero-girl-headphones',gal:['tutor-man-laptop','learner-woman-tablet','teen-boy-headphones'],c:'#5B47E0',
+ en:{t:'Online tutors in the UAE',h:'Online tutoring across the UAE',p:'Live one-to-one online lessons with verified teachers, wherever you live in the UAE. Video, screen sharing, a shared whiteboard and safe chat, with nothing recorded.',
+  b:[['globe','All seven emirates','Dubai, Abu Dhabi, Sharjah, Ajman, RAK, UAQ and Fujairah.'],['clock','Your time zone','Book evenings, weekends or early mornings in UAE time.'],['shield','Safe for families','Parent controls and blocked contact details in chat.']],
+  w:'Popular online subjects',q:[['How do online lessons work?','You join from Account > Bookings in the Abayno classroom, with video, whiteboard and chat. No extra app needed.'],['Can I pay in AED?','Prices are shown in AED. Card payments are being connected now.'],['Are lessons recorded?','No. Abayno does not record lessons.']]},
+ ar:{t:'مدرّسون أونلاين في الإمارات',h:'دروس خصوصية أونلاين في كل الإمارات',p:'دروس فردية مباشرة عن بُعد مع معلّمين موثّقين أينما كنت في الإمارات. فيديو ومشاركة شاشة وسبّورة مشتركة ومحادثة آمنة، دون أي تسجيل.',
+  b:[['globe','الإمارات السبع','دبي وأبوظبي والشارقة وعجمان ورأس الخيمة وأم القيوين والفجيرة.'],['clock','بتوقيتك','احجز في المساء أو عطلة نهاية الأسبوع أو الصباح الباكر بتوقيت الإمارات.'],['shield','آمن للعائلات','رقابة أولياء الأمور وحجب بيانات التواصل في المحادثة.']],
+  w:'مواد شائعة أونلاين',q:[['كيف تعمل الدروس عن بُعد؟','تدخل من حسابي > الحجوزات إلى فصل أباينو بالفيديو والسبّورة والمحادثة، دون الحاجة لتطبيق إضافي.'],['هل يمكنني الدفع بالدرهم؟','الأسعار معروضة بالدرهم، والدفع بالبطاقة قيد الربط الآن.'],['هل تُسجَّل الدروس؟','لا، أباينو لا تسجّل الدروس.']]}},
+gcc:{img:'pro-man-suit',gal:['adult-woman-laptop','uni-boy-purple','kid-girl-tablet'],c:'#1E3A8A',
+ en:{t:'Online tutors in the GCC',h:'Online tutors for Saudi Arabia, Qatar, Kuwait, Bahrain and Oman',p:'Learn with verified teachers from anywhere in the Gulf. Live online lessons in English and Arabic for school subjects, exams, languages, Quran, coding and career skills.',
+  b:[['globe','Across the Gulf','Riyadh, Jeddah, Doha, Kuwait City, Manama, Muscat and beyond.'],['book','Gulf curricula','Saudi, Qatari, Kuwaiti and international curricula, plus IELTS and SAT.'],['users','Arabic and English','Find teachers who teach in your language.']],
+  w:'Popular across the GCC',q:[['Can I use Abayno from Saudi Arabia or Qatar?','Yes. Online lessons work across the GCC, with prices shown in AED and other currencies for reference.'],['Do you have teachers for the Saudi curriculum?','Search your subject and level, and message teachers safely before booking.'],['Can my children learn Arabic and Quran online?','Yes, through a parent account with full control.']]},
+ ar:{t:'مدرّسون أونلاين في الخليج',h:'مدرّسون أونلاين للسعودية وقطر والكويت والبحرين وعُمان',p:'تعلّم مع معلّمين موثّقين من أي مكان في الخليج. دروس مباشرة عن بُعد بالعربية والإنجليزية للمواد الدراسية والامتحانات واللغات والقرآن والبرمجة والمهارات المهنية.',
+  b:[['globe','في كل الخليج','الرياض وجدة والدوحة والكويت والمنامة ومسقط وغيرها.'],['book','مناهج الخليج','المناهج السعودية والقطرية والكويتية والدولية، إضافة إلى الآيلتس وSAT.'],['users','عربي وإنجليزي','اعثر على معلّمين يدرّسون بلغتك.']],
+  w:'الأكثر طلباً في الخليج',q:[['هل يمكنني استخدام أباينو من السعودية أو قطر؟','نعم. الدروس عن بُعد متاحة في كل دول الخليج، والأسعار معروضة بالدرهم وعملات أخرى للاستئناس.'],['هل لديكم معلّمون للمنهج السعودي؟','ابحث عن مادتك ومستواك وراسل المعلّمين بأمان قبل الحجز.'],['هل يمكن لأطفالي تعلّم العربية والقرآن عن بُعد؟','نعم، عبر حساب وليّ الأمر مع تحكّم كامل.']]}}};
+var CTO=['dubai','abu-dhabi','sharjah','uae','gcc'];
+function ccard(k,l){var c=CT[k],x=c[l];return '<a class="xp-sc" href="'+P('city-'+k)+'" style="--c:'+c.c+'">'+img(c.img,x.t)+'<span class="xp-scb"><b>'+E(x.t)+'</b><em>'+TXT[l].open+' '+I('arrow',14)+'</em></span></a>'}
+function city(k){var l=lang(),T=TXT[l],c=CT[k];if(!c)return popular();var x=c[l];
+ var tops=['ielts','maths-for-exams','arabic-for-kids','quran-and-tajweed','python-for-teens','business-english'].map(function(i){return TPI[i]});
+ return '<div class="xp">'+hero({c:c.c,img:c.img,t:x.t,eb:l==='ar'?'الإمارات والخليج':'UAE and GCC',h:x.h,p:x.p,f:{},T:T})+
+ '<section class="xp-sec"><h2>'+T.why+'</h2>'+cards3(x.b)+'</section>'+gallery(c.gal,x.t)+
+ '<section class="xp-sec"><h2>'+E(x.w)+'</h2><div class="xp-tgrid sm">'+tops.map(function(t){return tcard(t,l)}).join('')+'</div></section>'+
+ '<section class="xp-sec"><h2>'+T.stages+'</h2><div class="xp-sgrid">'+STO.map(function(o){return scard(o,l)}).join('')+'</div></section>'+
+ '<section class="xp-sec"><h2>'+T.how+'</h2>'+steps(ST.adults[l].s)+'</section>'+safe(T)+faq(x.q,T)+
+ '<section class="xp-sec"><h2>'+(l==='ar'?'مدن ومناطق أخرى':'Other cities and regions')+'</h2><div class="xp-sgrid">'+CTO.filter(function(o){return o!==k}).map(function(o){return ccard(o,l)}).join('')+'</div></section>'+
+ band({},T,x.h)+'</div>'}
+
 /* live courses */
 function fillCourses(){var c=U.cli&&U.cli();document.querySelectorAll('[data-xcourses]').forEach(function(box){if(box.dataset.done)return;box.dataset.done=1;var q=box.dataset.xcourses,l=lang(),T=TXT[l];
  if(!c){box.innerHTML='<p class="mut">'+T.noC+'</p>';return}
@@ -156,5 +208,5 @@ document.addEventListener('click',function(e){var t=e.target;if(!t.closest)retur
 });
 var TICKQ=['IELTS','Arabic','Python','Quran recitation','Mathematics','Piano','French','Business English','Chess','SAT','Public speaking','Graphic design'];
 
-window.ABX={page:function(kind,id){sync();var h=kind==='popular'?popular():kind==='stages'?stages():kind==='topic'?topic(id):kind==='stage'?stage(id):learn(id);setTimeout(function(){fillCourses();scrollTo(0,0)},30);return h}};
+window.ABX={page:function(kind,id){sync();var h=kind==='popular'?popular():kind==='stages'?stages():kind==='topic'?topic(id):kind==='stage'?stage(id):kind==='city'?city(id):learn(id);setTimeout(function(){fillCourses();scrollTo(0,0)},30);return h}};
 })();
