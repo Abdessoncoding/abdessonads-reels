@@ -351,3 +351,14 @@ footer{background:#0B1029!important;color:#C9CDE6}footer h4{color:#fff}footer a{
  .v2home .acard .go{width:24px;height:24px;inset-inline-end:8px;bottom:10px;background:var(--c);color:#fff}.v2home .acard .go svg{width:13px;height:13px}
  .v2home .acard .lab{padding-inline-end:22px}
 }
+
+/* ===== loader: full leaf filling with colour ===== */
+.boot svg,.boot0 svg{display:none!important}
+.boot>div,.boot0>div{display:grid;justify-items:center;position:relative}
+.boot>div::before,.boot0>div::before{content:"";width:84px;height:84px;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M7%2033C8%2019%2018%208%2035%205c-1%2016-11%2027-28%2028z%27/%3E%3Cpath%20d%3D%27M7%2033l-3.4%203.4%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M7%2033C8%2019%2018%208%2035%205c-1%2016-11%2027-28%2028z%27/%3E%3Cpath%20d%3D%27M7%2033l-3.4%203.4%27%20stroke%3D%27%23000%27%20stroke-width%3D%272.6%27%20stroke-linecap%3D%27round%27%20fill%3D%27none%27/%3E%3C/svg%3E") center/contain no-repeat;background:linear-gradient(45deg,var(--acc,#6A4CF0) 0 50%,color-mix(in srgb,var(--acc,#6A4CF0) 16%,#fff) 50% 100%);background-size:300% 300%;background-position:100% 0;animation:abLeafFill 2s cubic-bezier(.55,.05,.35,1) infinite;filter:drop-shadow(0 8px 18px color-mix(in srgb,var(--acc,#6A4CF0) 35%,transparent))}
+.boot>div::after,.boot0>div::after{content:"";position:absolute;top:0;left:50%;width:84px;height:84px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M7%2033Q19%2021%2035%205M15%2025l-1-6M21%2019l-1-6M27%2013l-1-5M15%2025h6M21%2019h6M27%2013h5%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.92%27%20stroke-width%3D%271.5%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat;animation:abLeafVein 2s ease-in-out infinite}
+.boot p,.boot0 p{margin-top:14px!important;font-weight:600;letter-spacing:.02em;color:var(--mut,#5b6386)}
+@keyframes abLeafFill{0%{background-position:100% 0;transform:scale(.94)}70%{background-position:0 100%;transform:scale(1)}85%{background-position:0 100%;transform:scale(1.04)}100%{background-position:0 100%;transform:scale(.94)}}
+@keyframes abLeafVein{0%,40%{opacity:.25}70%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.boot>div::before,.boot0>div::before{animation:none;background-position:0 100%}.boot>div::after,.boot0>div::after{animation:none}}
+@media(max-width:700px){.v2home .h-q .btn span{display:none}}
